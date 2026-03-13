@@ -1,0 +1,124 @@
+{
+  "config": {
+    "benchmark_seeds": [101, 202, 303],
+    "ncomp_values": [1, 2, 3, 4, 5],
+    "test_keepX": {
+      "genes": [10, 20, 40, 60, 80],
+      "mirnas": [5, 10, 15, 20, 25]
+    },
+    "n_random": 50,
+    "nfolds": 3
+  },
+  "raw_runs": [
+    {
+      "strategy": "grid",
+      "seed": 101,
+      "elapsed_seconds": 51.747,
+      "combinations_tested": 125,
+      "total_space": 125,
+      "coverage_ratio": 1,
+      "best_accuracy": 1,
+      "best_error_rate": 0,
+      "warning_count": 44,
+      "warning_sample": "The SGCCA algorithm did not converge"
+    },
+    {
+      "strategy": "random",
+      "seed": 101,
+      "elapsed_seconds": 20.249,
+      "combinations_tested": 50,
+      "total_space": 125,
+      "coverage_ratio": 0.4,
+      "best_accuracy": 1,
+      "best_error_rate": 0,
+      "warning_count": 20,
+      "warning_sample": "The SGCCA algorithm did not converge"
+    },
+    {
+      "strategy": "grid",
+      "seed": 202,
+      "elapsed_seconds": 51.006,
+      "combinations_tested": 125,
+      "total_space": 125,
+      "coverage_ratio": 1,
+      "best_accuracy": 1,
+      "best_error_rate": 0,
+      "warning_count": 41,
+      "warning_sample": "The SGCCA algorithm did not converge"
+    },
+    {
+      "strategy": "random",
+      "seed": 202,
+      "elapsed_seconds": 19.658,
+      "combinations_tested": 50,
+      "total_space": 125,
+      "coverage_ratio": 0.4,
+      "best_accuracy": 1,
+      "best_error_rate": 0,
+      "warning_count": 14,
+      "warning_sample": "The SGCCA algorithm did not converge"
+    },
+    {
+      "strategy": "grid",
+      "seed": 303,
+      "elapsed_seconds": 51.222,
+      "combinations_tested": 125,
+      "total_space": 125,
+      "coverage_ratio": 1,
+      "best_accuracy": 1,
+      "best_error_rate": 0,
+      "warning_count": 37,
+      "warning_sample": "The SGCCA algorithm did not converge"
+    },
+    {
+      "strategy": "random",
+      "seed": 303,
+      "elapsed_seconds": 21.199,
+      "combinations_tested": 50,
+      "total_space": 125,
+      "coverage_ratio": 0.4,
+      "best_accuracy": 1,
+      "best_error_rate": 0,
+      "warning_count": 17,
+      "warning_sample": "The SGCCA algorithm did not converge"
+    }
+  ],
+  "summary": [
+    {
+      "strategy": "grid",
+      "runs": 3,
+      "median_elapsed_seconds": 51.222,
+      "mean_elapsed_seconds": 51.325,
+      "median_best_accuracy": 1,
+      "median_best_error_rate": 0,
+      "median_combinations_tested": 125,
+      "median_coverage_ratio": 1,
+      "median_warning_count": 41
+    },
+    {
+      "strategy": "random",
+      "runs": 3,
+      "median_elapsed_seconds": 20.249,
+      "mean_elapsed_seconds": 20.3687,
+      "median_best_accuracy": 1,
+      "median_best_error_rate": 0,
+      "median_combinations_tested": 50,
+      "median_coverage_ratio": 0.4,
+      "median_warning_count": 17
+    }
+  ],
+  "comparison": [
+    {
+      "metric": "median_time_reduction_pct",
+      "value": 60.4682
+    },
+    {
+      "metric": "median_accuracy_delta_pct_points",
+      "value": 0
+    },
+    {
+      "metric": "coverage_delta_pct_points",
+      "value": -60
+    }
+  ]
+}

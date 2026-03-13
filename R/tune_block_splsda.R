@@ -204,11 +204,27 @@ evaluate_parameter_combination <- function(X, Y, ncomp, keepX, nfolds, stratifie
     pred_result <- predict(model, newdata = X_test_list)
     
     if (method == "block.splsda") {
-      # Return class predictions for classification
-      pred_result$class$max.dist[, ncomp]
+      # Prefer the aggregate vote output for block classification models.
+      weighted_vote <- pred_result$WeightedVote$max.dist
+      averaged_vote <- pred_result$AveragedPredict.class$max.dist
+      block_vote <- pred_result$class$max.dist
+
+      if (!is.null(weighted_vote)) {
+        return(extract_component_prediction(weighted_vote, ncomp))
+      }
+
+      if (!is.null(averaged_vote)) {
+        return(extract_component_prediction(averaged_vote, ncomp))
+      }
+
+      if (is.list(block_vote) && length(block_vote) > 0) {
+        return(extract_component_prediction(block_vote[[1]], ncomp))
+      }
+
+      stop("Unsupported prediction output for block.splsda")
     } else {
       # Return Y predictions for regression  
-      pred_result$predict[, ncomp]
+      extract_component_prediction(pred_result$predict, ncomp)
     }
   }
   
@@ -242,6 +258,35 @@ evaluate_parameter_combination <- function(X, Y, ncomp, keepX, nfolds, stratifie
     stratified = stratified,
     ...
   )
+}
+
+#' Extract Predictions for a Specific Component
+#'
+#' Handles the different structures returned by mixOmics prediction methods.
+#'
+#' @param prediction_output Matrix, array, or vector of predictions
+#' @param ncomp Integer component index to extract
+#'
+#' @return Vector of predictions for the requested component
+#' @keywords internal
+extract_component_prediction <- function(prediction_output, ncomp) {
+  if (is.null(prediction_output)) {
+    return(NULL)
+  }
+
+  if (is.matrix(prediction_output)) {
+    component_index <- min(ncomp, ncol(prediction_output))
+    return(prediction_output[, component_index, drop = TRUE])
+  }
+
+  if (is.array(prediction_output) && length(dim(prediction_output)) >= 2) {
+    component_index <- min(ncomp, dim(prediction_output)[length(dim(prediction_output))])
+    if (length(dim(prediction_output)) == 3) {
+      return(prediction_output[, , component_index, drop = TRUE])
+    }
+  }
+
+  prediction_output
 }
 
 #' Cross-Validation for Block Data

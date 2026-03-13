@@ -145,6 +145,26 @@ test_that("extract_keepX_for_combination works correctly", {
   expect_equal(keepX_2$block2, 6)
 })
 
+test_that("extract_component_prediction handles matrix and vector outputs", {
+  matrix_predictions <- matrix(
+    c("A", "B", "C", "B", "A", "C"),
+    nrow = 3,
+    dimnames = list(NULL, c("comp1", "comp2"))
+  )
+
+  expect_equal(
+    extract_component_prediction(matrix_predictions, 1),
+    c("A", "B", "C")
+  )
+  expect_equal(
+    extract_component_prediction(matrix_predictions, 2),
+    c("B", "A", "C")
+  )
+
+  vector_predictions <- c("A", "B", "C")
+  expect_equal(extract_component_prediction(vector_predictions, 1), vector_predictions)
+})
+
 test_that("calculate_q2_score works for classification and regression", {
   # Test regression Q2
   Y_true <- c(1, 2, 3, 4, 5)

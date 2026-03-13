@@ -1,0 +1,7 @@
+"strategy","seed","elapsed_seconds","combinations_tested","total_space","coverage_ratio","best_accuracy","best_error_rate","warning_count","warning_sample"
+"grid",101,51.747,125,125,1,1,0,44,"The SGCCA algorithm did not converge"
+"random",101,20.249,50,125,0.4,1,0,20,"The SGCCA algorithm did not converge"
+"grid",202,51.006,125,125,1,1,0,41,"The SGCCA algorithm did not converge"
+"random",202,19.658,50,125,0.4,1,0,14,"The SGCCA algorithm did not converge"
+"grid",303,51.222,125,125,1,1,0,37,"The SGCCA algorithm did not converge"
+"random",303,21.199,50,125,0.4,1,0,17,"The SGCCA algorithm did not converge"
